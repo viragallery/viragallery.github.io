@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+:root {
+  --obsidian: #0b090a;
+  --obsidian-soft: #141012;
+  --obsidian-elevated: #1b1518;
+  --champagne: #e5b887;
+  --champagne-light: #f6dfc1;
+  --champagne-deep: #b88754;
+  --rosegold: #c9937a;
+  --ivory: #f5efe8;
+  --muted: #b3a498;
+  --glass-bg: rgba(20, 15, 17, 0.58);
+  --glass-border: rgba(229, 184, 135, 0.18);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    background-color: var(--obsidian);
+    color: var(--ivory);
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    background-color: var(--obsidian);
+    color: var(--ivory);
+    overflow-x: clip;
+    line-height: 1.7;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+/* Custom cursor enabled only on precise pointer devices */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"] {
+    cursor: none;
+  }
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select {
+    cursor: text;
+  }
+}
+
+.font-latin {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+/* Metallic champagne gold gradient text */
+.gold-text {
+  background: linear-gradient(
+    120deg,
+    #b98856 0%,
+    #f6dfc1 28%,
+    #e5b887 52%,
+    #fff3e0 74%,
+    #c9937a 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-sheen 7s linear infinite;
+}
+
+@keyframes gold-sheen {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+/* Luxury frosted glass surfaces */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(28, 21, 24, 0.72) 0%,
+    rgba(14, 11, 12, 0.62) 100%
+  );
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(229, 184, 135, 0.16);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 240, 220, 0.08);
+}
+
+.glass-pill {
+  background: rgba(18, 13, 15, 0.62);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(229, 184, 135, 0.22);
+}
+
+/* Shimmer hover CTA button */
+.shimmer-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(125deg, #d8a570 0%, #f1d3ac 45%, #c9937a 100%);
+  color: #140e0c;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+  box-shadow:
+    0 10px 30px -8px rgba(229, 184, 135, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.shimmer-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(130%) skewX(-22deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.62) 50%,
+    transparent 100%
+  );
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.shimmer-btn:hover::before {
+  transform: translateX(-130%) skewX(-22deg);
+}
+
+.shimmer-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 38px -10px rgba(229, 184, 135, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.shimmer-outline {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(229, 184, 135, 0.42);
+  background: rgba(18, 13, 15, 0.48);
+  backdrop-filter: blur(12px);
+  color: #f5efe8;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shimmer-outline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(130%) skewX(-22deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(229, 184, 135, 0.25) 50%,
+    transparent 100%
+  );
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.shimmer-outline:hover::before {
+  transform: translateX(-130%) skewX(-22deg);
+}
+
+.shimmer-outline:hover {
+  border-color: rgba(229, 184, 135, 0.85);
+  background: rgba(229, 184, 135, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Subtle metallic logo sweep */
+@keyframes logo-sweep {
+  0% {
+    transform: translateX(-140%);
+  }
+  45%,
+  100% {
+    transform: translateX(180%);
+  }
+}
+
+.animate-logo-sweep {
+  animation: logo-sweep 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Image skeleton shimmer */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-gold {
+  background: linear-gradient(
+    110deg,
+    #151012 20%,
+    #261c1d 45%,
+    #352620 55%,
+    #151012 80%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
+}
+
+/* Infinite luxury marquee */
+@keyframes marquee-rtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 34s linear infinite;
+}
+
+.animate-marquee-rtl:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle film grain overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: radial-gradient(rgba(255, 240, 220, 0.55) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  mix-blend-mode: screen;
+}
+
+/* Custom luxury scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b090a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #b88754, #c9937a);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e5b887;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Soft hairline divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(229, 184, 135, 0.35) 50%,
+    transparent 100%
+  );
+}
